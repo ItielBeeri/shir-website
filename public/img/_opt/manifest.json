@@ -651,5 +651,65 @@
       1080
     ],
     "digest": "f0e24e0cf1bcdf15"
+  },
+  "/img/recommendations/recommendation-16.jpeg": {
+    "key": "recommendations/recommendation-16",
+    "width": 1060,
+    "height": 986,
+    "widths": [
+      400,
+      640,
+      900,
+      1060
+    ],
+    "digest": "3074819f44acce07"
+  },
+  "/img/recommendations/recommendation-17.jpeg": {
+    "key": "recommendations/recommendation-17",
+    "width": 1040,
+    "height": 621,
+    "widths": [
+      400,
+      640,
+      900,
+      1040
+    ],
+    "digest": "06d138e366d0ef3f"
+  },
+  "/img/recommendations/recommendation-18.jpeg": {
+    "key": "recommendations/recommendation-18",
+    "width": 1080,
+    "height": 676,
+    "widths": [
+      400,
+      640,
+      900,
+      1080
+    ],
+    "digest": "1c614d46e40a27e3"
+  },
+  "/img/recommendations/recommendation-19.jpeg": {
+    "key": "recommendations/recommendation-19",
+    "width": 1080,
+    "height": 494,
+    "widths": [
+      400,
+      640,
+      900,
+      1080
+    ],
+    "digest": "1a19ab35182349d7"
+  },
+  "/img/recommendations/recommendation-20.jpeg": {
+    "key": "recommendations/recommendation-20",
+    "width": 1080,
+    "height": 719,
+    "widths": [
+      400,
+      640,
+      900,
+      1080
+    ],
+    "digest": "fda45c8e02efc7df"
   }
 }
