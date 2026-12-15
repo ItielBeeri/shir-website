@@ -460,6 +460,19 @@
     ],
     "digest": "01dbbe74b271dc3c"
   },
+  "/img/content/file-0000000026f08210b9b06cd11a72147d.jpg": {
+    "key": "content/file-0000000026f08210b9b06cd11a72147d",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      400,
+      640,
+      900,
+      1280,
+      1536
+    ],
+    "digest": "83e473115b35c970"
+  },
   "/img/recommendations/recommendation-01.jpeg": {
     "key": "recommendations/recommendation-01",
     "width": 1080,
