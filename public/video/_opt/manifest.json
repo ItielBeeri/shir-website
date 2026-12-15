@@ -23,5 +23,30 @@
         720
       ]
     }
+  },
+  "/video/singing-through-pain.mp4": {
+    "key": "singing-through-pain",
+    "digest": "4c3d4f1642fd855d",
+    "width": 720,
+    "height": 1280,
+    "duration": 97.132,
+    "audio": true,
+    "renditions": [
+      {
+        "file": "singing-through-pain-720.4c3d4f1642fd855d.mp4",
+        "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+        "bytes": 17964051
+      }
+    ],
+    "poster": {
+      "spec": "auto",
+      "digest": "ef4f0fac8104a725",
+      "time": 17,
+      "widths": [
+        360,
+        540,
+        720
+      ]
+    }
   }
 }
