@@ -8,6 +8,7 @@ import SoftImage from '../../components/ui/SoftImage.astro';
 import BreathDivider from '../../components/ui/BreathDivider.astro';
 import { getCollection } from 'astro:content';
 import { sortBlogPosts } from '../../lib/blog';
+import { pageShareImage } from '../../lib/share';
 
 const allPosts = sortBlogPosts(
   (await getCollection('blog')).filter((p) => !p.data.draft),
@@ -21,6 +22,7 @@ function formatDate(date: Date): string {
 <BaseLayout
   title="בלוג | שיר אמיתי"
   description="מחשבות, רשימות ומסעות - פוסטים על גוף, נפש וקול."
+  shareImage={pageShareImage('blog')}
 >
   <Header />
 

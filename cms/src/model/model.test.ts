@@ -58,6 +58,7 @@ describe('content model', () => {
     ['src/content/pages/contact.toml', 'contact', []],
     ['src/content/pages/404.toml', 'notfound', []],
     ['src/content/site.toml', 'site', []],
+    ['src/content/share.toml', 'share', []],
     ['src/content/recommendations.toml', 'recommendations', ['recommendations']],
   ])('%s', (file, screenId, lists: string[]) => {
     const live = leafKeys(parseToml(read(file))).filter((key) => key && !lists.includes(key));
@@ -129,11 +130,14 @@ describe('content model', () => {
       'src/content/therapies/workshops.mdx',
       'src/content/therapies/ceremonies.mdx',
       'src/content/pages/home.toml',
+      ...readdirSync(join(ROOT, 'src/content/blog'))
+        .filter((f) => f.endsWith('.mdx'))
+        .map((f) => `src/content/blog/${f}`),
     ];
     for (const file of files) {
       const text = read(file);
       const referenced = [
-        ...[...text.matchAll(/(?:hero_image|teaser_image|portrait_image|cover|portrait):\s*"([^"]+)"/g)].map(
+        ...[...text.matchAll(/^(?:hero_image|teaser_image|portrait_image|cover|portrait|share_image):[ \t]*["']?([^"'\s]+)/gm)].map(
           (m) => m[1],
         ),
         ...[...text.matchAll(/portrait\s*=\s*"([^"]+)"/g)].map((m) => m[1]),
@@ -142,6 +146,11 @@ describe('content model', () => {
       for (const id of referenced) {
         expect(ids, `${file} references missing image id "${id}"`).toContain(id);
       }
+    }
+ 
+    const share = parseToml(read('src/content/share.toml')) as Record<string, string>;
+    for (const [page, id] of Object.entries(share)) {
+      if (id) expect(ids, `share.toml: ${page} names missing image id "${id}"`).toContain(id);
     }
   });
 

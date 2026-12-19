@@ -53,6 +53,18 @@ const TEXT = {
 
 const isScreenshot = (publicPath) => publicPath.startsWith('/img/recommendations/');
 
+/**
+ * The preview a link unfurls into (og:image). One JPEG, because WhatsApp and
+ * Facebook take neither AVIF nor a srcset, cropped here to the 1.91:1 card
+ * they show - left to the platform, a portrait is cut through its middle.
+ * Only images.toml sources: those are the ones a page can name.
+ *
+ * A tall photo keeps the band around its upper third, where a face sits. Not
+ * sharp's `attention` there: it follows contrast and colour, and takes a
+ * guitar over the face above it.
+ */
+const SHARE = { width: 1200, height: 630, jpeg: { quality: 80, mozjpeg: true } };
+
 /** Sources that are not in images.toml but still need derivatives. */
 const EXTRA_SOURCES = ['/img/bg/background.jpg'];
 
@@ -68,7 +80,10 @@ async function collectSources() {
     .map((entry) => entry?.screenshot)
     .filter(Boolean);
 
-  return [...new Set([...files, ...shots, ...EXTRA_SOURCES])];
+  return {
+    sources: [...new Set([...files, ...shots, ...EXTRA_SOURCES])],
+    shareable: new Set(files),
+  };
 }
 
 /** "/img/content/portrait-2.jpeg" -> "content/portrait-2" */
@@ -76,9 +91,34 @@ function keyFor(publicPath) {
   return publicPath.replace(/^\/img\//, '').replace(new RegExp(`${extname(publicPath)}$`), '');
 }
 
-/** src/lib/images.ts builds the same string - keep the two in step. */
+/** src/lib/images.ts builds the same strings - keep the two in step. */
 function derivativePath(key, width, digest, ext) {
   return `${key}-${width}.${digest}.${ext}`;
+}
+
+function sharePath(key, digest) {
+  return `${key}-share.${digest}.jpg`;
+}
+
+/** The card's shape, scaled down rather than up for a source smaller than it. */
+function shareSize(width, height) {
+  const scale = Math.min(1, width / SHARE.width, height / SHARE.height);
+  return { width: Math.round(SHARE.width * scale), height: Math.round(SHARE.height * scale) };
+}
+
+function shareCard(source, uprightW, uprightH, share) {
+  const image = sharp(source, { failOn: 'none' }).rotate();
+  if (uprightW / uprightH >= share.width / share.height) {
+    return image
+      .resize({ ...share, fit: 'cover', position: sharp.strategy.attention })
+      .jpeg(SHARE.jpeg);
+  }
+  const scaledH = Math.round((uprightH * share.width) / uprightW);
+  const top = Math.min(Math.max(0, Math.round(scaledH / 3 - share.height / 2)), scaledH - share.height);
+  return image
+    .resize({ width: share.width })
+    .extract({ left: 0, top, width: share.width, height: share.height })
+    .jpeg(SHARE.jpeg);
 }
 
 async function exists(path) {
@@ -91,7 +131,7 @@ async function exists(path) {
 }
 
 async function build() {
-  const sources = await collectSources();
+  const { sources, shareable } = await collectSources();
   const manifest = {};
   let written = 0;
   let skipped = 0;
@@ -107,7 +147,7 @@ async function build() {
     }
 
     const digest = createHash('sha256').update(source).digest('hex').slice(0, 16);
-    const { width, height } = await sharp(source, { failOn: 'none' }).metadata();
+    const { width, height, orientation } = await sharp(source, { failOn: 'none' }).metadata();
     const key = keyFor(publicPath);
     /* Capped at the top rung and at the source width - upscaling costs bytes
        and buys nothing. The source's own width joins the ladder when it is
@@ -138,7 +178,23 @@ async function build() {
       }
     }
 
-    manifest[publicPath] = { key, width, height, widths, digest };
+    let share;
+    if (shareable.has(publicPath)) {
+      // EXIF orientations 5-8 store the photo on its side; the card is cut
+      // from it upright.
+      const sideways = (orientation ?? 1) >= 5;
+      const [uprightW, uprightH] = sideways ? [height, width] : [width, height];
+      share = shareSize(uprightW, uprightH);
+      const target = join(OUT_DIR, sharePath(key, digest));
+      if (await exists(target)) {
+        skipped += 1;
+      } else {
+        await shareCard(source, uprightW, uprightH, share).toFile(target);
+        written += 1;
+      }
+    }
+
+    manifest[publicPath] = { key, width, height, widths, digest, ...(share && { share }) };
     console.log(`  ${publicPath}  ${width}x${height}  ->  ${widths.join(', ')}`);
   }
 
@@ -163,6 +219,7 @@ async function prune(manifest) {
         keep.add(join(OUT_DIR, derivativePath(entry.key, w, entry.digest, ext)));
       }
     }
+    if (entry.share) keep.add(join(OUT_DIR, sharePath(entry.key, entry.digest)));
   }
 
   let pruned = 0;

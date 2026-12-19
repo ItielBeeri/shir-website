@@ -12,6 +12,7 @@ import ScrollReveal from '../components/ui/ScrollReveal.astro';
 import { loadToml } from '../lib/content';
 import { loadRecommendations, recommendationsKicker } from '../lib/recommendations';
 import { imageSources } from '../lib/images';
+import { pageShareImage } from '../lib/share';
 import { z } from 'zod';
 import { personSchema, jsonLd } from '../lib/seo';
 
@@ -36,6 +37,7 @@ const REC_SIZES = '(max-width: 767px) 92vw, 420px';
 
 <BaseLayout
   title="המלצות | שיר אמיתי"
+  shareImage={pageShareImage('recommendations')}
   description="המלצות, מילים ושיתופים של מטופלים ומטופלות שעברו תהליכים של פסיכותרפיה גופנית, שיאצו ופתיחת קול אצל שיר אמיתי."
 >
   <Fragment slot="head">

@@ -34,11 +34,17 @@ interface ManifestEntry {
    * filename, which is what lets vercel.json serve _opt/ as immutable.
    */
   digest: string;
+  /** Size of the link-preview JPEG; present for images.toml sources only. */
+  share?: { width: number; height: number };
 }
 
-/** scripts/optimize-images.mjs writes the same string - keep the two in step. */
+/** scripts/optimize-images.mjs writes the same strings - keep the two in step. */
 function derivativeUrl(entry: ManifestEntry, width: number, ext: 'avif' | 'webp'): string {
   return `/img/_opt/${entry.key}-${width}.${entry.digest}.${ext}`;
+}
+
+function shareUrl(entry: ManifestEntry): string {
+  return `/img/_opt/${entry.key}-share.${entry.digest}.jpg`;
 }
 
 const MANIFEST_PATH = 'public/img/_opt/manifest.json';
@@ -131,4 +137,14 @@ export function imageSources(publicPath: string): ImageSources {
     width: entry.width,
     height: entry.height,
   };
+}
+
+/**
+ * The link-preview JPEG cut for og:image, or undefined when there is none yet -
+ * the caller then names the original, unoptimised but at least the right photo.
+ */
+export function shareSource(publicPath: string): { url: string; width: number; height: number } | undefined {
+  const entry = currentEntry(publicPath);
+  if (!entry?.share) return undefined;
+  return { url: shareUrl(entry), ...entry.share };
 }

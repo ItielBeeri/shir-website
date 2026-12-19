@@ -22,7 +22,7 @@ import type { BarSave } from '../lib/bar-save';
 
 const GLYPHS: Record<string, string> = {
   pencil: '✍', book: '📚', quote: '💬', image: '🖼', home: '🏠', person: '🙋',
-  leaf: '🌿', envelope: '✉', list: '☰', phone: '📞', scale: '⚖', question: '❓',
+  leaf: '🌿', envelope: '✉', list: '☰', phone: '📞', scale: '⚖', question: '❓', share: '🔗',
   clock: '🕐',
 };
 

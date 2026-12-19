@@ -9,7 +9,11 @@
       900,
       1024
     ],
-    "digest": "d9725a2785c176c1"
+    "digest": "d9725a2785c176c1",
+    "share": {
+      "width": 1024,
+      "height": 538
+    }
   },
   "/img/content/placeholder-psychotherapy.jpg": {
     "key": "content/placeholder-psychotherapy",
@@ -21,7 +25,11 @@
       900,
       1200
     ],
-    "digest": "f2c9955b6524b133"
+    "digest": "f2c9955b6524b133",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/placeholder-shiatsu.jpg": {
     "key": "content/placeholder-shiatsu",
@@ -33,7 +41,11 @@
       900,
       1200
     ],
-    "digest": "257d1432957f585a"
+    "digest": "257d1432957f585a",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/placeholder-voice.jpg": {
     "key": "content/placeholder-voice",
@@ -45,7 +57,11 @@
       900,
       1024
     ],
-    "digest": "4ab4a45d9e62f986"
+    "digest": "4ab4a45d9e62f986",
+    "share": {
+      "width": 1024,
+      "height": 538
+    }
   },
   "/img/content/placeholder-workshops.jpg": {
     "key": "content/placeholder-workshops",
@@ -59,7 +75,11 @@
       1600,
       2048
     ],
-    "digest": "fa121f164c35d221"
+    "digest": "fa121f164c35d221",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/placeholder-ceremonies.jpg": {
     "key": "content/placeholder-ceremonies",
@@ -71,7 +91,11 @@
       900,
       1024
     ],
-    "digest": "30896db976cad58c"
+    "digest": "30896db976cad58c",
+    "share": {
+      "width": 1024,
+      "height": 538
+    }
   },
   "/img/content/shiatsu-2.jpeg": {
     "key": "content/shiatsu-2",
@@ -85,7 +109,11 @@
       1600,
       2048
     ],
-    "digest": "1dddd17303364ecf"
+    "digest": "1dddd17303364ecf",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/portrait-1.jpeg": {
     "key": "content/portrait-1",
@@ -97,7 +125,11 @@
       900,
       945
     ],
-    "digest": "280ddf7172a6eb4e"
+    "digest": "280ddf7172a6eb4e",
+    "share": {
+      "width": 945,
+      "height": 496
+    }
   },
   "/img/content/portrait-2.jpeg": {
     "key": "content/portrait-2",
@@ -109,7 +141,11 @@
       900,
       945
     ],
-    "digest": "5072ce63da448924"
+    "digest": "5072ce63da448924",
+    "share": {
+      "width": 945,
+      "height": 496
+    }
   },
   "/img/content/portrait-3.jpeg": {
     "key": "content/portrait-3",
@@ -123,7 +159,11 @@
       1600,
       2048
     ],
-    "digest": "2d976d0bb06eca6c"
+    "digest": "2d976d0bb06eca6c",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/portrait-4.jpg": {
     "key": "content/portrait-4",
@@ -135,7 +175,11 @@
       900,
       1080
     ],
-    "digest": "a3535b4587d3e187"
+    "digest": "a3535b4587d3e187",
+    "share": {
+      "width": 1080,
+      "height": 567
+    }
   },
   "/img/content/shiatsu-1.jpeg": {
     "key": "content/shiatsu-1",
@@ -149,7 +193,11 @@
       1600,
       2045
     ],
-    "digest": "3dbfbb5d2ec200c9"
+    "digest": "3dbfbb5d2ec200c9",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/shiatsu-3.jpeg": {
     "key": "content/shiatsu-3",
@@ -163,7 +211,11 @@
       1600,
       2048
     ],
-    "digest": "43160f7344c175e7"
+    "digest": "43160f7344c175e7",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/shiatsu-4.jpeg": {
     "key": "content/shiatsu-4",
@@ -177,7 +229,11 @@
       1600,
       2048
     ],
-    "digest": "c0ddb847f55b46ff"
+    "digest": "c0ddb847f55b46ff",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/shiatsu-5.jpeg": {
     "key": "content/shiatsu-5",
@@ -191,7 +247,11 @@
       1600,
       2048
     ],
-    "digest": "8e4bee5cb402e74a"
+    "digest": "8e4bee5cb402e74a",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/voice-1.jpeg": {
     "key": "content/voice-1",
@@ -205,7 +265,11 @@
       1600,
       2048
     ],
-    "digest": "ad4adf6479699ff9"
+    "digest": "ad4adf6479699ff9",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/voice-2.jpeg": {
     "key": "content/voice-2",
@@ -219,7 +283,11 @@
       1600,
       2048
     ],
-    "digest": "0b1862f5c77cc9d5"
+    "digest": "0b1862f5c77cc9d5",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/workshops-1.jpg": {
     "key": "content/workshops-1",
@@ -232,7 +300,11 @@
       1280,
       1365
     ],
-    "digest": "eaf8ec74e7f155ce"
+    "digest": "eaf8ec74e7f155ce",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/ceremonies-1.jpg": {
     "key": "content/ceremonies-1",
@@ -245,7 +317,11 @@
       1280,
       1365
     ],
-    "digest": "629556ad2612c695"
+    "digest": "629556ad2612c695",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/bg/background.jpg": {
     "key": "bg/background",
@@ -259,7 +335,11 @@
       1600,
       1920
     ],
-    "digest": "8665e85bb6152384"
+    "digest": "8665e85bb6152384",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/heart-in-hands.jpg": {
     "key": "content/heart-in-hands",
@@ -272,7 +352,11 @@
       1280,
       1377
     ],
-    "digest": "107c065455b6642b"
+    "digest": "107c065455b6642b",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/contact.jpg": {
     "key": "content/contact",
@@ -285,7 +369,11 @@
       1280,
       1377
     ],
-    "digest": "8e14c0889557b9d0"
+    "digest": "8e14c0889557b9d0",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/light-in-shadow.jpg": {
     "key": "content/light-in-shadow",
@@ -299,7 +387,11 @@
       1600,
       1709
     ],
-    "digest": "82885b0564339e8c"
+    "digest": "82885b0564339e8c",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/light-handed-over.jpg": {
     "key": "content/light-handed-over",
@@ -313,7 +405,11 @@
       1600,
       2048
     ],
-    "digest": "93cdf8c756f50954"
+    "digest": "93cdf8c756f50954",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/shir-balcony.jpeg": {
     "key": "content/shir-balcony",
@@ -327,7 +423,11 @@
       1600,
       2048
     ],
-    "digest": "3b1c0a515a6b7c46"
+    "digest": "3b1c0a515a6b7c46",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/shir-272.jpg": {
     "key": "content/shir-272",
@@ -341,7 +441,11 @@
       1600,
       2048
     ],
-    "digest": "2d976d0bb06eca6c"
+    "digest": "2d976d0bb06eca6c",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/shiatsu-front.JPG": {
     "key": "content/shiatsu-front",
@@ -355,7 +459,11 @@
       1600,
       2048
     ],
-    "digest": "b4679edeba43160a"
+    "digest": "b4679edeba43160a",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/image-2026-09-22.jpg": {
     "key": "content/image-2026-09-22",
@@ -369,7 +477,11 @@
       1600,
       2048
     ],
-    "digest": "134823a02d38f845"
+    "digest": "134823a02d38f845",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/file-000000001fac81f5a84363db60cff895.jpg": {
     "key": "content/file-000000001fac81f5a84363db60cff895",
@@ -381,7 +493,11 @@
       900,
       1254
     ],
-    "digest": "2d84ea10899562a2"
+    "digest": "2d84ea10899562a2",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/file-00000000e80c82088f6693e177687fad.jpg": {
     "key": "content/file-00000000e80c82088f6693e177687fad",
@@ -394,7 +510,11 @@
       1280,
       1448
     ],
-    "digest": "84eaaa6e1d6d9e0c"
+    "digest": "84eaaa6e1d6d9e0c",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/img-20260923-wa0006.jpg": {
     "key": "content/img-20260923-wa0006",
@@ -408,7 +528,11 @@
       1600,
       2000
     ],
-    "digest": "e19699f8100161d6"
+    "digest": "e19699f8100161d6",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/file-00000000379c81f5981576e74154b51f.jpg": {
     "key": "content/file-00000000379c81f5981576e74154b51f",
@@ -420,7 +544,11 @@
       900,
       1254
     ],
-    "digest": "103d9e0d0f040e72"
+    "digest": "103d9e0d0f040e72",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/file-00000000eb4881f4be758ce30ef0ef1a.jpg": {
     "key": "content/file-00000000eb4881f4be758ce30ef0ef1a",
@@ -433,7 +561,11 @@
       1280,
       1536
     ],
-    "digest": "2f4575c197f22105"
+    "digest": "2f4575c197f22105",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/image-b77d0f4f.jpg": {
     "key": "content/image-b77d0f4f",
@@ -446,7 +578,11 @@
       1280,
       1408
     ],
-    "digest": "bfccaebe616a4ea6"
+    "digest": "bfccaebe616a4ea6",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/gentle-spiral-of-shared-energy.jpg": {
     "key": "content/gentle-spiral-of-shared-energy",
@@ -458,7 +594,11 @@
       900,
       1254
     ],
-    "digest": "01dbbe74b271dc3c"
+    "digest": "01dbbe74b271dc3c",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/content/file-0000000026f08210b9b06cd11a72147d.jpg": {
     "key": "content/file-0000000026f08210b9b06cd11a72147d",
@@ -471,7 +611,11 @@
       1280,
       1536
     ],
-    "digest": "83e473115b35c970"
+    "digest": "83e473115b35c970",
+    "share": {
+      "width": 1200,
+      "height": 630
+    }
   },
   "/img/recommendations/recommendation-01.jpeg": {
     "key": "recommendations/recommendation-01",

@@ -100,6 +100,15 @@ export function MdxEntry({
 
   const missing = fields.filter((f) => f.required && isEmpty(values[f.key]));
 
+  const pageImages = useMemo(() => {
+    const ids = fields
+      .filter((f) => f.type === 'image')
+      .map((f) => values[f.key])
+      .filter((v): v is string => typeof v === 'string' && v !== '');
+    if (pm) bodyImages(pm, ids);
+    return [...new Set(ids)];
+  }, [fields, values, pm]);
+
   const draft = useDraftKeeper(
     path,
     { values, pm },
@@ -211,6 +220,8 @@ export function MdxEntry({
             field={field}
             value={values[field.key]}
             onChange={(value) => setValues((prev) => ({ ...prev, [field.key]: value }))}
+            form={{ fields, values }}
+            pageImages={pageImages}
           />
         ))}
       </section>
@@ -331,6 +342,12 @@ function normalise(raw: unknown, field: Field): FieldValue {
   if (field.type === 'boolean') return field.invert ? !raw : Boolean(raw);
   if (field.type === 'number') return typeof raw === 'number' ? raw : Number(raw);
   return String(raw);
+}
+
+/** Every SoftImage id in the body, in reading order, framed ones included. */
+function bodyImages(node: PmNode, into: string[]): void {
+  if (node.type === 'softImage' && typeof node.attrs?.id === 'string') into.push(node.attrs.id);
+  for (const child of node.content ?? []) bodyImages(child, into);
 }
 
 const same = (a: FieldValue, b: FieldValue): boolean => JSON.stringify(a) === JSON.stringify(b);

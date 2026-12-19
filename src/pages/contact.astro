@@ -9,6 +9,7 @@ import BreathDivider from '../components/ui/BreathDivider.astro';
 import ScrollReveal from '../components/ui/ScrollReveal.astro';
 import Icon from '../components/ui/Icon.astro';
 import { loadToml } from '../lib/content';
+import { pageShareImage } from '../lib/share';
 import { socialLinks, socialSchema } from '../lib/social';
 import { z } from 'zod';
 
@@ -34,6 +35,7 @@ const social = socialLinks(site.social);
 <BaseLayout
   title="יצירת קשר | שיר אמיתי"
   description={page.hero.intro}
+  shareImage={pageShareImage('contact')}
 >
   <Header />
 

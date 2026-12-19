@@ -99,7 +99,10 @@ export function TomlForm({ screen, role, onSaved }: Props): JSX.Element {
               field={field}
               locked={Boolean(field.locked) && role === 'owner'}
               value={form.values[field.key]}
-              onChange={(v) => form.set(field.key, v)}
+              // A TOML key cannot be left out the way a frontmatter one can:
+              // an empty string is how this file says "the default".
+              onChange={(v) => form.set(field.key, field.type === 'share-image' ? v ?? '' : v)}
+              form={{ fields, values: form.values }}
             />
           ))}
         </section>

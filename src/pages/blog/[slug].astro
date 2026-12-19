@@ -44,6 +44,7 @@ const backdrop = imageSet("/img/bg/background.jpg", Number.POSITIVE_INFINITY);
 <BaseLayout
   title={`${post.data.title} | שיר אמיתי`}
   description={post.data.excerpt}
+  shareImage={post.data.share_image || post.data.cover}
 >
   <Fragment slot="head">
     <Fragment

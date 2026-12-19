@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { derivativeFor, formatBytes } from './images';
+import { derivativeFor, findUsage, formatBytes } from './images';
 import type { Derivatives } from './images';
 
 const MANIFEST = join(__dirname, '../../../public/img/_opt/manifest.json');
@@ -58,5 +58,22 @@ describe('derivativeFor', () => {
     const entry = manifest[anyPath];
     const url = derivativeFor(manifest, anyPath, 99_999)!;
     expect(url).toContain(`-${entry.widths[entry.widths.length - 1]}.`);
+  });
+});
+
+describe('findUsage', () => {
+  it('counts a link-preview choice as a use, so deleting the image is stopped', () => {
+    const files = [
+      { path: 'src/content/blog/a.mdx', label: 'פוסט', content: '---\ntitle: "x"\nshare_image: sea\n---\n' },
+      { path: 'src/content/blog/b.mdx', label: 'פוסט', content: '---\ncover: "sea"\n---\n' },
+      { path: 'src/content/blog/c.mdx', label: 'פוסט', content: '---\ncover: seaside\n---\n' },
+      { path: 'src/content/share.toml', label: 'תמונות לשיתוף', content: '# הערה\nhome = "sea"\nblog = ""\n' },
+      { path: 'src/content/pages/home.toml', label: 'דף הבית', content: '[hero]\ntitle = "sea"\n' },
+    ];
+    expect(findUsage('sea', files).map((u) => u.path)).toEqual([
+      'src/content/blog/a.mdx',
+      'src/content/blog/b.mdx',
+      'src/content/share.toml',
+    ]);
   });
 });

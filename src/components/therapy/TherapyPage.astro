@@ -29,7 +29,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, kicker, accent, hero_image, summary } = entry.data;
+const { title, kicker, accent, hero_image, summary, share_image } = entry.data;
 const { Content } = await render(entry);
 
 const siteSchema = z.object({
@@ -63,6 +63,7 @@ const relatedTherapies = allTherapies.filter((t) => t.slug !== entry.slug).slice
   title={title}
   description={summary}
   theme={accent}
+  shareImage={share_image || hero_image}
 >
   <Fragment slot="head">
     <Fragment set:html={jsonLd(serviceSchema(title, Astro.url.pathname))} />

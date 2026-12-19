@@ -15,6 +15,7 @@ import { getCollection } from 'astro:content';
 import { loadToml } from '../lib/content';
 import { loadRecommendations, recommendationsKicker } from '../lib/recommendations';
 import { sortBlogPosts } from '../lib/blog';
+import { pageShareImage } from '../lib/share';
 import { z } from 'zod';
 import { personSchema, localBusinessSchema, jsonLd } from '../lib/seo';
 
@@ -43,6 +44,7 @@ const blogPosts = sortBlogPosts(
 ---
 
 <BaseLayout
+  shareImage={pageShareImage('home')}
   title="שיר אמיתי | פסיכותרפיה גופנית, שיאצו ופתיחת קול"
   description="שיר אמיתי - מרחב לטיפול בגוף, נפש וקול. פסיכותרפיה גופנית, שיאצו, פתיחת קול, סדנאות וטקסים בפרדס חנה ובזום."
 >

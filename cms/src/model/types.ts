@@ -20,6 +20,11 @@ export type FieldType =
   | 'date'
   /** An id from images.toml, chosen from a thumbnail picker. */
   | 'image'
+  /**
+   * The link preview's image: an id, or empty for the page's default - its
+   * `fallback` field's image, or the site's own card.
+   */
+  | 'share-image'
   | 'enum'
   /** Free list of short strings. */
   | 'tags'
@@ -61,6 +66,8 @@ export interface Field {
    * does the opposite of what it reads.
    */
   invert?: boolean;
+  /** For `share-image`: the sibling field whose image stands in while this one is empty. */
+  fallback?: string;
 }
 
 export interface FieldGroup {

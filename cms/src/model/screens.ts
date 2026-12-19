@@ -6,7 +6,7 @@
  * site copy - it is the one place in this repo where Hebrew is written by a
  * maintainer rather than by the owner.
  */
-import type { FieldGroup, Screen } from './types.js';
+import type { Field, FieldGroup, Screen } from './types.js';
 import { THERAPY_OPTIONS } from './types.js';
 
 const CONTENT = 'src/content';
@@ -17,6 +17,26 @@ const CONTENT = 'src/content';
  * that emptying the field is how a platform is removed.
  */
 const DROPS_IF_EMPTY = 'אפשר להשאיר ריק - אז הקישור פשוט לא יופיע באתר';
+
+const SHARE_LABEL = 'תמונה לשיתוף';
+const SHARE_HELP =
+  'התמונה שמופיעה כששולחים קישור לעמוד בוואטסאפ, בפייסבוק וכדומה. היא מוצגת ברוחב כפול מגובהה, ולכן תמונה לאורך נחתכת לפס מהחלק העליון שלה';
+
+/** A page's own say over its link preview; `src/lib/share.ts` in the site reads it. */
+const shareImage = (fallback?: string): Field => ({
+  key: 'share_image',
+  label: SHARE_LABEL,
+  help: SHARE_HELP,
+  type: 'share-image',
+  fallback,
+});
+
+const sharePage = (key: string, label: string): Field => ({
+  key,
+  path: [key],
+  label,
+  type: 'share-image',
+});
 
 /**
  * One kind of page's own say over the line above its recommendations heading.
@@ -56,6 +76,7 @@ export const screens: Screen[] = [
       },
       { key: 'date', label: 'תאריך', type: 'date', required: true },
       { key: 'cover', label: 'תמונת הנושא', type: 'image' },
+      shareImage('cover'),
       { key: 'tags', label: 'מילות נושא', type: 'tags' },
       {
         key: 'related_therapy',
@@ -181,6 +202,7 @@ export const screens: Screen[] = [
       { key: 'title', label: 'הכותרת', type: 'text', required: true },
       { key: 'intro', label: 'שורת הפתיחה', type: 'longtext', required: true },
       { key: 'portrait_image', label: 'תמונת הפורטרט', type: 'image', required: true },
+      shareImage('portrait_image'),
       {
         key: 'more_links',
         label: 'משפט הקישורים שבסוף העמוד',
@@ -209,6 +231,7 @@ export const screens: Screen[] = [
       },
       { key: 'hero_image', label: 'התמונה הראשית', type: 'image', required: true },
       { key: 'teaser_image', label: 'התמונה בכרטיס שבדף הבית', type: 'image' },
+      shareImage('hero_image'),
       {
         key: 'order',
         label: 'סדר ההופעה',
@@ -246,6 +269,27 @@ export const screens: Screen[] = [
           { key: 'location.title', path: ['location', 'title'], label: 'כותרת האזור', type: 'text' },
           { key: 'location.address', path: ['location', 'address'], label: 'המיקום', type: 'text' },
           { key: 'location.note', path: ['location', 'note'], label: 'הערה נוספת', type: 'longtext' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'share',
+    title: 'תמונות לשיתוף',
+    blurb: 'מה מופיע כששולחים קישור לעמוד',
+    icon: 'share',
+    kind: 'toml',
+    file: `${CONTENT}/share.toml`,
+    groups: [
+      {
+        help: `${SHARE_HELP}. לפוסטים, לעמודי הטיפולים ולעמוד אודות בוחרים אותה בעמוד עצמו, ובלי בחירה מופיעה שם התמונה הראשית של העמוד`,
+        fields: [
+          sharePage('home', 'דף הבית'),
+          sharePage('blog', 'עמוד הבלוג'),
+          sharePage('recommendations', 'עמוד ההמלצות'),
+          sharePage('contact', 'יצירת קשר'),
+          sharePage('accessibility', 'הצהרת הנגישות'),
+          sharePage('terms', 'תנאי השימוש'),
         ],
       },
     ],

@@ -38,7 +38,7 @@ const Preview = lazy(async () => ({ default: (await import('./screens/Preview'))
 
 const GLYPHS: Record<string, string> = {
   pencil: '✍', book: '📚', quote: '💬', image: '🖼', video: '🎬', home: '🏠', person: '🙋',
-  leaf: '🌿', envelope: '✉', list: '☰', phone: '📞', scale: '⚖', question: '❓',
+  leaf: '🌿', envelope: '✉', list: '☰', phone: '📞', scale: '⚖', question: '❓', share: '🔗',
 };
 
 export default function App(): JSX.Element {

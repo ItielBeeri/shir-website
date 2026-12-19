@@ -11,6 +11,7 @@ import BreathDivider from '../components/ui/BreathDivider.astro';
 import LegalPage from '../components/legal/LegalPage.astro';
 import CTAButton from '../components/ui/CTAButton.astro';
 import { loadToml } from '../lib/content';
+import { pageShareImage } from '../lib/share';
 import { z } from 'zod';
 
 const sectionSchema = z.object({
@@ -44,7 +45,7 @@ const doc  = loadToml('pages/accessibility.toml', accessibilitySchema);
 const site = loadToml('site.toml', siteSchema);
 ---
 
-<BaseLayout title={doc.meta.title} description={doc.meta.description}>
+<BaseLayout title={doc.meta.title} description={doc.meta.description} shareImage={pageShareImage('accessibility')}>
   <Header />
 
   <main id="main">

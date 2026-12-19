@@ -10,14 +10,20 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { UploadButton, UploadPanel } from './ImageUpload';
 import type { Chosen } from './ImageUpload';
+import { rawUrl } from '../lib/images';
+
+/** The site's own card, which src/lib/share.ts in the site falls back to. */
+const SITE_CARD = '/img/og-default.jpg';
 
 interface Props {
   value?: string;
   onPick: (id: string) => void;
   onClose: () => void;
+  /** Ids shown first, under their own heading: the images of the page being edited. */
+  featured?: string[];
 }
 
-export function ImagePicker({ value, onPick, onClose }: Props): JSX.Element {
+export function ImagePicker({ value, onPick, onClose, featured = [] }: Props): JSX.Element {
   const store = useStore();
   const [query, setQuery] = useState('');
   const [chosen, setChosen] = useState<Chosen | null>(null);
@@ -33,6 +39,32 @@ export function ImagePicker({ value, onPick, onClose }: Props): JSX.Element {
 
   const matches = store.gallery.filter(
     (image) => !query.trim() || image.alt.includes(query.trim()),
+  );
+  const onPage = featured
+    .map((id) => matches.find((image) => image.id === id))
+    .filter((image): image is (typeof matches)[number] => Boolean(image));
+
+  const thumbs = (images: typeof matches): JSX.Element => (
+    <ul className="thumbs">
+      {images.map((image) => {
+        const url = store.urlFor(image.id, 160);
+        return (
+          <li key={image.id}>
+            <button
+              className={`thumb${value === image.id ? ' is-chosen' : ''}`}
+              onClick={() => {
+                onPick(image.id);
+                onClose();
+              }}
+              aria-pressed={value === image.id}
+            >
+              {url && <img src={url} alt="" loading="lazy" />}
+              <span>{image.alt || 'תמונת קישוט'}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 
   return (
@@ -82,27 +114,15 @@ export function ImagePicker({ value, onPick, onClose }: Props): JSX.Element {
 
             {matches.length === 0 ? (
               <p className="muted">לא נמצאה תמונה מתאימה.</p>
+            ) : onPage.length > 0 ? (
+              <>
+                <h3 className="picker-heading">מהעמוד הזה</h3>
+                {thumbs(onPage)}
+                <h3 className="picker-heading">כל התמונות</h3>
+                {thumbs(matches)}
+              </>
             ) : (
-              <ul className="thumbs">
-                {matches.map((image) => {
-                  const url = store.urlFor(image.id, 160);
-                  return (
-                    <li key={image.id}>
-                      <button
-                        className={`thumb${value === image.id ? ' is-chosen' : ''}`}
-                        onClick={() => {
-                          onPick(image.id);
-                          onClose();
-                        }}
-                        aria-pressed={value === image.id}
-                      >
-                        {url && <img src={url} alt="" loading="lazy" />}
-                        <span>{image.alt || 'תמונת קישוט'}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+              thumbs(matches)
             )}
           </>
         )}
@@ -143,6 +163,75 @@ export function ImageField({
       </button>
       {open && (
         <ImagePicker value={value} onPick={onChange} onClose={() => setOpen(false)} />
+      )}
+    </div>
+  );
+}
+
+/**
+ * The link preview's image. Empty is a real choice, not a gap: it means the
+ * page's default, so the field shows which picture that currently is and
+ * offers the way back to it.
+ */
+export function ShareImageField({
+  value,
+  onChange,
+  label,
+  help,
+  fallback,
+  fallbackLabel,
+  featured,
+  disabled,
+}: {
+  value: string | undefined;
+  /** `undefined` returns the page to its default. */
+  onChange: (id: string | undefined) => void;
+  label: string;
+  help?: string;
+  /** The image that stands in while nothing is chosen; none means the site's own card. */
+  fallback?: string;
+  /** Hebrew name of the field `fallback` comes from. */
+  fallbackLabel?: string;
+  featured?: string[];
+  disabled?: boolean;
+}): JSX.Element {
+  const store = useStore();
+  const [open, setOpen] = useState(false);
+  const shown = value || fallback;
+  const url = shown ? store.urlFor(shown, 80) : rawUrl(store.repo, 'content-draft', SITE_CARD);
+  const image = store.gallery.find((g) => g.id === shown);
+  const current = value
+    ? image?.alt || 'תמונה'
+    : fallback && fallbackLabel
+      ? `כמו ${fallbackLabel}`
+      : 'תמונת ברירת המחדל של האתר';
+
+  return (
+    <div className="field">
+      <span className="field-label">{label}</span>
+      {help && <p className="help">{help}</p>}
+      <button className="image-field" onClick={() => setOpen(true)} disabled={disabled}>
+        {url ? <img src={url} alt="" /> : <span className="image-empty">אין תמונה</span>}
+        <span className="image-field-text">
+          <span>{current}</span>
+          <span className="muted">
+            {value ? 'להחלפה, לחצי כאן' : 'לבחירת תמונה אחרת, לחצי כאן'}
+          </span>
+        </span>
+      </button>
+      {value && (
+        <button type="button" className="ghost" onClick={() => onChange(undefined)} disabled={disabled}>
+          {/* ל absorbs the definite article: לתמונה הראשית, not להתמונה. */}
+          {fallback && fallbackLabel ? `חזרה ל${fallbackLabel.replace(/^ה/, '')}` : 'חזרה לתמונת ברירת המחדל'}
+        </button>
+      )}
+      {open && (
+        <ImagePicker
+          value={value}
+          featured={featured}
+          onPick={onChange}
+          onClose={() => setOpen(false)}
+        />
       )}
     </div>
   );

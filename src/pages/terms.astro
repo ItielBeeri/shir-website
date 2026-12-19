@@ -10,6 +10,7 @@ import ContactPill from '../components/layout/ContactPill.astro';
 import BreathDivider from '../components/ui/BreathDivider.astro';
 import LegalPage from '../components/legal/LegalPage.astro';
 import { loadToml } from '../lib/content';
+import { pageShareImage } from '../lib/share';
 import { z } from 'zod';
 
 const sectionSchema = z.object({
@@ -37,7 +38,7 @@ const termsSchema = z.object({
 const doc = loadToml('pages/terms.toml', termsSchema);
 ---
 
-<BaseLayout title={doc.meta.title} description={doc.meta.description}>
+<BaseLayout title={doc.meta.title} description={doc.meta.description} shareImage={pageShareImage('terms')}>
   <Header />
 
   <main id="main">

@@ -5,7 +5,7 @@
  * always a labelled switch rather than the words true and false - chapter 2 of
  * the editor guide exists only because those leak through in a text editor.
  */
-import { ImageField } from './ImagePicker';
+import { ImageField, ShareImageField } from './ImagePicker';
 import type { Field } from '../model/types';
 
 export type FieldValue = string | number | boolean | string[] | undefined;
@@ -17,9 +17,21 @@ interface Props {
   /** Locked fields render read-only with their reason (legal pages, §6). */
   locked?: boolean;
   onRequestChange?: () => void;
+  /** The rest of the form, for a field whose default is another field's value. */
+  form?: { fields: Field[]; values: Record<string, FieldValue> };
+  /** Ids of the images on the page being edited, offered first by an image picker. */
+  pageImages?: string[];
 }
 
-export function FieldInput({ field, value, onChange, locked, onRequestChange }: Props): JSX.Element {
+export function FieldInput({
+  field,
+  value,
+  onChange,
+  locked,
+  onRequestChange,
+  form,
+  pageImages,
+}: Props): JSX.Element {
   const id = `f-${field.key.replace(/\W/g, '-')}`;
   const describedBy = field.help ? `${id}-help` : undefined;
 
@@ -30,6 +42,23 @@ export function FieldInput({ field, value, onChange, locked, onRequestChange }: 
         help={field.help}
         value={typeof value === 'string' ? value : undefined}
         onChange={onChange}
+        disabled={locked}
+      />
+    );
+  }
+
+  if (field.type === 'share-image') {
+    const source = field.fallback ? form?.fields.find((f) => f.key === field.fallback) : undefined;
+    const fallback = field.fallback ? form?.values[field.fallback] : undefined;
+    return (
+      <ShareImageField
+        label={field.label}
+        help={field.help}
+        value={typeof value === 'string' && value ? value : undefined}
+        onChange={onChange}
+        fallback={typeof fallback === 'string' && fallback ? fallback : undefined}
+        fallbackLabel={source?.label}
+        featured={pageImages}
         disabled={locked}
       />
     );

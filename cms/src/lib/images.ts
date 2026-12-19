@@ -154,17 +154,21 @@ export interface Usage {
 }
 
 const ID_PATTERNS = [
-  /(?:hero_image|teaser_image|portrait_image|cover):\s*["']([^"']+)["']/g,
+  // Quoted or bare: the frontmatter writer leaves a plain id unquoted.
+  /^(?:hero_image|teaser_image|portrait_image|cover|share_image):[ \t]*["']?([^"'\s]+)/gm,
   /portrait\s*=\s*["']([^"']+)["']/g,
   /<SoftImage[^>]*\bid=["']([^"']+)["']/g,
   // A video's poster, in videos.toml.
   /^poster\s*=\s*["']([^"']+)["']/gm,
 ];
 
+/** share.toml is nothing but page = image id, so any value there is a use. */
+const SHARE_PAGES = /^\w+\s*=\s*["']([^"']+)["']/gm;
+
 export function findUsage(id: string, files: Array<{ path: string; label: string; content: string }>): Usage[] {
   const out: Usage[] = [];
   for (const file of files) {
-    for (const pattern of ID_PATTERNS) {
+    for (const pattern of file.path.endsWith('/share.toml') ? [SHARE_PAGES] : ID_PATTERNS) {
       pattern.lastIndex = 0;
       for (const match of file.content.matchAll(pattern)) {
         if (match[1] === id) {

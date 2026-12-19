@@ -15,7 +15,7 @@ import { loadToml } from '../lib/content';
 import { socialLinks, socialSchema } from '../lib/social';
 
 const [aboutEntry] = await getCollection('about');
-const { title, intro, portrait_image, more_links } = aboutEntry.data;
+const { title, intro, portrait_image, share_image, more_links } = aboutEntry.data;
 const { Content } = await render(aboutEntry);
 
 const site = loadToml('site.toml', z.object({ social: socialSchema }));
@@ -37,6 +37,7 @@ const therapies = (await getCollection('therapies')).sort((a, b) => a.data.order
 <BaseLayout
   title="אודות | שיר אמיתי"
   description={intro}
+  shareImage={share_image || portrait_image}
 >
   <Header />
 

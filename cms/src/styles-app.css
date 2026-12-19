@@ -120,6 +120,7 @@
 
 .picker-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-block: 12px; }
 .picker-tools input[type='text'] { flex: 1; min-inline-size: 160px; }
+.picker-heading { font-size: 1rem; margin-block: 16px 8px; }
 
 .upload-button, .as-button {
   position: relative;

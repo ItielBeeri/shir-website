@@ -21,7 +21,7 @@ export interface ReferencingFile {
 export async function referencingFiles(): Promise<ReferencingFile[]> {
   const tomls = screens
     .filter((s) => s.file?.endsWith('.toml'))
-    .filter((s) => s.kind === 'videos' || (s.groups ?? []).some((g) => g.fields.some((f) => f.type === 'image')))
+    .filter((s) => s.kind === 'videos' || (s.groups ?? []).some((g) => g.fields.some((f) => f.type === 'image' || f.type === 'share-image')))
     .map((s) => ({ path: s.file as string, label: s.title }));
 
   const singleMdx = screens

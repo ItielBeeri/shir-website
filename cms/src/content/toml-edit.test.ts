@@ -23,7 +23,7 @@ const files = tomlFiles();
 
 describe('toml-edit', () => {
   it('finds every content file', () => {
-    expect(files.length).toBe(11);
+    expect(files.length).toBe(12);
   });
 
   describe.each(files.map((f) => [f.split(/[\\/]/).pop() as string, f]))('%s', (_name, file) => {
