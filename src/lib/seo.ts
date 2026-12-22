@@ -1,6 +1,7 @@
 /** JSON-LD builders. Brand and contact details come from site.toml, never from here. */
 import { loadToml } from './content';
 import { isoDuration } from './duration';
+import { socialLinks, socialSchema } from './social';
 import { z } from 'zod';
 
 export const SITE_URL = 'https://www.shir-amitai.com';
@@ -14,6 +15,7 @@ const site = loadToml(
       phone_href: z.string(),
       email_href: z.string(),
     }),
+    social: socialSchema,
   }),
 );
 
@@ -21,6 +23,8 @@ const PERSON_NAME = site.brand.name;
 const WHATSAPP_URL = site.contact.whatsapp_url;
 const PHONE = site.contact.phone_href.replace(/^tel:/, '');
 const EMAIL = site.contact.email_href.replace(/^mailto:/, '');
+/** Tells search engines and AI assistants these profiles are the same person as the site. */
+const SAME_AS = socialLinks(site.social).map((link) => link.href);
 /** areaServed / addressLocality - the town alone, without the "| זום" the footer adds. */
 const LOCATION = 'פרדס חנה-כרכור';
 
@@ -31,6 +35,7 @@ export function personSchema() {
     name: PERSON_NAME,
     url: SITE_URL,
     jobTitle: 'פסיכותרפיסטית גופנית, מטפלת שיאצו, מנחת פתיחת קול, סדנאות וטקסים',
+    sameAs: SAME_AS,
     address: {
       '@type': 'PostalAddress',
       addressLocality: LOCATION,

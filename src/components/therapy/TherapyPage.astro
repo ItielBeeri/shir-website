@@ -60,7 +60,7 @@ const relatedTherapies = allTherapies.filter((t) => t.slug !== entry.slug).slice
 ---
 
 <BaseLayout
-  title={title}
+  title={`${title} - ${kicker}`}
   description={summary}
   theme={accent}
   shareImage={share_image || hero_image}
